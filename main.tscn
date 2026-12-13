@@ -1,0 +1,360 @@
+[gd_scene format=3 uid="uid://dq3aqf8nk5fnb"]
+
+[ext_resource type="PackedScene" uid="uid://bg7e8fuj8pkl8" path="res://Player.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ktfs5q4hevg1" path="res://enemy_basic.tscn" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://canuku0623egw" path="res://enemy_spawn.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://rnwbyvsw0pyi" path="res://meter.gd" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://bmpib3rlu6yai" path="res://Sprites/Meter/final animation/final_01.png" id="5_1u8w0"]
+[ext_resource type="Texture2D" uid="uid://csw7ynmvptk1s" path="res://Sprites/Meter/final animation/final_02.png" id="6_0odxb"]
+[ext_resource type="Texture2D" uid="uid://bdmy6rybo76qa" path="res://Sprites/Meter/final animation/final_03.png" id="7_lswn8"]
+[ext_resource type="Texture2D" uid="uid://qrdw7me1s7mf" path="res://Sprites/Meter/final animation/final_04.png" id="8_a6jrf"]
+[ext_resource type="Texture2D" uid="uid://dfvv24jg0hq1m" path="res://Sprites/Meter/final transition/final_transition_01.png" id="9_xuqvo"]
+[ext_resource type="Texture2D" uid="uid://csaeo3cvgmu35" path="res://Sprites/Meter/final transition/final_transition_02.png" id="10_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://cawaqilxof3jt" path="res://Sprites/Meter/final transition/final_transition_03.png" id="11_kq58d"]
+[ext_resource type="Texture2D" uid="uid://bagcikwfudpg8" path="res://Sprites/Meter/final transition/final_transition_04.png" id="12_seu75"]
+[ext_resource type="Texture2D" uid="uid://cr6aqvbktaq2r" path="res://Sprites/Meter/final transition/final_transition_05.png" id="13_htxhm"]
+[ext_resource type="Texture2D" uid="uid://dqcdhfkpbolc5" path="res://Sprites/Meter/Reach/Meter_Reach_0.png" id="14_jq2sk"]
+[ext_resource type="Texture2D" uid="uid://cjt1a55poaxkd" path="res://Sprites/Meter/Reach/Meter_Reach_1.png" id="15_4k2k6"]
+[ext_resource type="Texture2D" uid="uid://b15doac4k348m" path="res://Sprites/Meter/Reach/Meter_Reach_10.png" id="16_0rl1p"]
+[ext_resource type="Texture2D" uid="uid://dafk7ydwd14d8" path="res://Sprites/Meter/Reach/Meter_Reach_2.png" id="17_ok6jj"]
+[ext_resource type="Texture2D" uid="uid://cy016b4dbp72x" path="res://Sprites/Meter/Reach/Meter_Reach_3.png" id="18_facbu"]
+[ext_resource type="Texture2D" uid="uid://bic3ji4sey613" path="res://Sprites/Meter/Reach/Meter_Reach_4.png" id="19_b1qrp"]
+[ext_resource type="Texture2D" uid="uid://c5gugsx2eccxi" path="res://Sprites/Meter/Reach/Meter_Reach_5.png" id="20_come4"]
+[ext_resource type="Texture2D" uid="uid://d0owy874j7jx5" path="res://Sprites/Meter/Reach/Meter_Reach_6.png" id="21_h8e4i"]
+[ext_resource type="Texture2D" uid="uid://c5ytayjgunit8" path="res://Sprites/Meter/Reach/Meter_Reach_7.png" id="22_4lmeg"]
+[ext_resource type="Texture2D" uid="uid://c81gnf12np7kc" path="res://Sprites/Meter/Reach/Meter_Reach_8.png" id="23_0cp0l"]
+[ext_resource type="Texture2D" uid="uid://dbpgst17ejm8g" path="res://Sprites/Meter/Reach/Meter_Reach_9.png" id="24_d2t1y"]
+[ext_resource type="Script" uid="uid://bx1661lg4w6ho" path="res://game_timer.gd" id="25_0odxb"]
+[ext_resource type="AudioStream" uid="uid://d358purq42v3r" path="res://SFX/fullmeter.mp3" id="25_jq2sk"]
+[ext_resource type="Script" uid="uid://c8lm0opo8euym" path="res://health_display.gd" id="26_lswn8"]
+[ext_resource type="Script" uid="uid://c7bp5dk53jj5p" path="res://game_over_container.gd" id="27_a6jrf"]
+[ext_resource type="AudioStream" uid="uid://cwix6sbfm0cvg" path="res://SFX/gameover.mp3" id="28_htxhm"]
+[ext_resource type="Script" uid="uid://ds666720rc4tv" path="res://opening_stuff.gd" id="28_xuqvo"]
+[ext_resource type="Texture2D" uid="uid://iguttllr2mai" path="res://Sprites/Other/Ready-Go2.png" id="29_kq58d"]
+[ext_resource type="Texture2D" uid="uid://dofs64tut1y45" path="res://Sprites/Other/Ready-Go1.png" id="30_seu75"]
+[ext_resource type="AudioStream" uid="uid://dp5epe3278cam" path="res://SFX/start.mp3" id="31_seu75"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y8wgc"]
+size = Vector2(42, 672)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0fn8h"]
+size = Vector2(31, 667)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mmmbb"]
+size = Vector2(1104, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0m3h0"]
+size = Vector2(1120, 54)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gngh3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_1u8w0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0odxb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_lswn8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_a6jrf")
+}],
+"loop": 1,
+"name": &"final",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_xuqvo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_qsp4k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_kq58d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_seu75")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_htxhm")
+}],
+"loop": 0,
+"name": &"final-transition",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_jq2sk")
+}],
+"loop": 1,
+"name": &"reach-0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_4k2k6")
+}],
+"loop": 1,
+"name": &"reach-1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_0rl1p")
+}],
+"loop": 1,
+"name": &"reach-10",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_ok6jj")
+}],
+"loop": 1,
+"name": &"reach-2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_facbu")
+}],
+"loop": 1,
+"name": &"reach-3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_b1qrp")
+}],
+"loop": 1,
+"name": &"reach-4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_come4")
+}],
+"loop": 1,
+"name": &"reach-5",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_h8e4i")
+}],
+"loop": 1,
+"name": &"reach-6",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_4lmeg")
+}],
+"loop": 1,
+"name": &"reach-7",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_0cp0l")
+}],
+"loop": 1,
+"name": &"reach-8",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_d2t1y")
+}],
+"loop": 1,
+"name": &"reach-9",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qsp4k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_kq58d")
+}],
+"loop": 1,
+"name": &"GO!",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("30_seu75")
+}],
+"loop": 1,
+"name": &"Ready...",
+"speed": 5.0
+}]
+
+[node name="Main" type="Node" unique_id=126398434]
+
+[node name="Player" parent="." unique_id=1313317507 instance=ExtResource("1_0xm2m")]
+position = Vector2(410, 238)
+
+[node name="Walls" type="Node" parent="." unique_id=1565019927]
+
+[node name="Left_Wall" type="StaticBody2D" parent="Walls" unique_id=1244600464]
+position = Vector2(9, 323)
+
+[node name="CollisionShape2D-1" type="CollisionShape2D" parent="Walls/Left_Wall" unique_id=1138883275]
+position = Vector2(-1, -1)
+shape = SubResource("RectangleShape2D_y8wgc")
+
+[node name="Right_Wall" type="StaticBody2D" parent="Walls" unique_id=2141149674]
+position = Vector2(1143, 323)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Right_Wall" unique_id=1923548508]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_0fn8h")
+
+[node name="Top_Wall" type="StaticBody2D" parent="Walls" unique_id=1122341022]
+position = Vector2(579, -14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Top_Wall" unique_id=1387234526]
+shape = SubResource("RectangleShape2D_mmmbb")
+
+[node name="Bottom_Wall" type="StaticBody2D" parent="Walls" unique_id=761530756]
+position = Vector2(579, 645)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Bottom_Wall" unique_id=624885030]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_0m3h0")
+
+[node name="Enemy_Spawn" type="Node2D" parent="." unique_id=983381044]
+script = ExtResource("3_h2yge")
+enemy = ExtResource("2_h2yge")
+
+[node name="Enemy_spawn_break" type="Timer" parent="Enemy_Spawn" unique_id=379209218]
+one_shot = true
+
+[node name="Node2D" type="Node2D" parent="Enemy_Spawn" unique_id=1928591627]
+
+[node name="Meter" type="Node2D" parent="." unique_id=361806599 groups=["Meter"]]
+script = ExtResource("4_1bvp3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Meter" unique_id=1030330319]
+z_index = 10
+position = Vector2(1050.0001, 106.00001)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_gngh3")
+animation = &"final"
+
+[node name="Full_SFX" type="AudioStreamPlayer2D" parent="Meter" unique_id=718506672]
+stream = ExtResource("25_jq2sk")
+
+[node name="BG_Fade" type="ColorRect" parent="." unique_id=96671809 groups=["Fade"]]
+modulate = Color(1, 1, 1, 0)
+z_index = 5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Game_Timer" type="Label" parent="." unique_id=1498349449 groups=["Timer"]]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 18.0
+offset_right = 150.0
+offset_bottom = 41.0
+grow_horizontal = 2
+horizontal_alignment = 1
+script = ExtResource("25_0odxb")
+
+[node name="Health_Display" type="Label" parent="." unique_id=517713848]
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 60.0
+offset_bottom = 33.0
+script = ExtResource("26_lswn8")
+
+[node name="Game_Over_Container" type="VBoxContainer" parent="." unique_id=1566503555 groups=["GameOver"]]
+process_mode = 3
+z_index = 11
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+script = ExtResource("27_a6jrf")
+
+[node name="Title_Display" type="Label" parent="Game_Over_Container" unique_id=2066257108]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Final_Time_Display" type="Label" parent="Game_Over_Container" unique_id=1717219389]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Murder_Count_Display" type="Label" parent="Game_Over_Container" unique_id=2050006220]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Restart_Text_Label" type="Label" parent="Game_Over_Container" unique_id=2050677377]
+layout_mode = 2
+text = "PRESS X TO PLAY AGAIN"
+horizontal_alignment = 1
+
+[node name="GameOver_SFX" type="AudioStreamPlayer2D" parent="Game_Over_Container" unique_id=816900327]
+stream = ExtResource("28_htxhm")
+
+[node name="Opening_Stuff" type="Control" parent="." unique_id=4690358]
+process_mode = 3
+z_index = 11
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("28_xuqvo")
+
+[node name="Title_Container" type="VBoxContainer" parent="Opening_Stuff" unique_id=2141396175]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Title_Label" type="Label" parent="Opening_Stuff/Title_Container" unique_id=716176790]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.84313726)
+theme_override_font_sizes/font_size = 60
+text = "Stuff-er Punch!"
+horizontal_alignment = 1
+
+[node name="Play_Text" type="Label" parent="Opening_Stuff/Title_Container" unique_id=1492722001]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Press \"X\" or \"Space\" to play"
+horizontal_alignment = 1
+
+[node name="Intro_Sprite" type="AnimatedSprite2D" parent="Opening_Stuff" unique_id=1046300004]
+position = Vector2(575, 322)
+sprite_frames = SubResource("SpriteFrames_qsp4k")
+animation = &"GO!"
+
+[node name="Start_SFX" type="AudioStreamPlayer2D" parent="Opening_Stuff" unique_id=1594533014]
+stream = ExtResource("31_seu75")
+
+[connection signal="timeout" from="Enemy_Spawn/Enemy_spawn_break" to="Enemy_Spawn" method="_on_enemy_spawn_break_timeout"]
+[connection signal="animation_finished" from="Meter/AnimatedSprite2D" to="Meter" method="_on_animated_sprite_2d_animation_finished"]
